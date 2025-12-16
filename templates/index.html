@@ -43,12 +43,27 @@
                     <span id="resultLabel" class="badge"></span>
                 </div>
                 <div class="result-body">
-                    <div class="metric">
-                        <span class="label">Confidence</span>
-                        <div class="progress-bar-bg">
-                            <div id="confidenceBar" class="progress-bar-fill"></div>
+                    <!-- Dual Progress Bars -->
+                    <div class="metric-group">
+                        <div class="metric">
+                            <div class="flex-between">
+                                <span class="label">Realism</span>
+                                <span id="realValue" class="value"></span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div id="realBar" class="progress-bar-fill real-fill"></div>
+                            </div>
                         </div>
-                        <span id="confidenceValue" class="value"></span>
+                        
+                        <div class="metric">
+                            <div class="flex-between">
+                                <span class="label">AI Generated</span>
+                                <span id="aiValue" class="value"></span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div id="aiBar" class="progress-bar-fill fake-fill"></div>
+                            </div>
+                        </div>
                     </div>
                     <div id="videoStats" class="video-stats hidden">
                         <div class="stat-item">

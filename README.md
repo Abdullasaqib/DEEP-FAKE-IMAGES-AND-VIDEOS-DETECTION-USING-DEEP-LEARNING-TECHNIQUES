@@ -59,7 +59,7 @@ A web-based application for detecting deepfake images and videos using advanced 
 
 2. Open your browser and navigate to:
    ```
-   http://localhost:8000
+   http://127.0.0.1:8005
    ```
 
 ## Architecture & Code Breakdown

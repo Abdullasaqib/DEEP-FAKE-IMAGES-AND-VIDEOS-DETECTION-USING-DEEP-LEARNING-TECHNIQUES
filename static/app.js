@@ -120,12 +120,46 @@ document.addEventListener('DOMContentLoaded', () => {
     function displayResults(data) {
         // Label
         resultLabel.textContent = data.label;
-        resultLabel.className = 'badge ' + (data.label.toLowerCase() === 'fake' ? 'fake' : 'real');
 
-        // Confidence
-        const confidencePct = (data.confidence * 100).toFixed(1) + '%';
-        confidenceBar.style.width = confidencePct;
-        confidenceValue.textContent = confidencePct;
+        let badgeClass = 'real';
+        if (data.label.toLowerCase().includes('fake') || data.label.toLowerCase().includes('ai')) {
+            badgeClass = 'fake';
+            if (data.label === 'AI Generated') {
+                badgeClass = 'suspicious';
+            }
+        }
+
+        resultLabel.className = 'badge ' + badgeClass;
+
+        // Confidence Split
+        const realBar = document.getElementById('realBar');
+        const realValue = document.getElementById('realValue');
+        const aiBar = document.getElementById('aiBar');
+        const aiValue = document.getElementById('aiValue');
+
+        // Logic to extract probs
+        // data.all_probs keys might vary slightly, so we search.
+        let fakeProb = 0.0;
+        let realProb = 0.0;
+
+        for (const [key, value] of Object.entries(data.all_probs)) {
+            if (key.toLowerCase().includes('fake')) {
+                fakeProb = value;
+            } else if (key.toLowerCase().includes('real')) {
+                realProb = value;
+            }
+        }
+
+        // Normalize if needed, or if one is missing calculate it
+        if (realProb === 0.0 && fakeProb !== 0.0) realProb = 1.0 - fakeProb;
+        if (fakeProb === 0.0 && realProb !== 0.0) fakeProb = 1.0 - realProb;
+
+        // Display
+        realValue.textContent = (realProb * 100).toFixed(1) + '%';
+        realBar.style.width = (realProb * 100).toFixed(1) + '%';
+
+        aiValue.textContent = (fakeProb * 100).toFixed(1) + '%';
+        aiBar.style.width = (fakeProb * 100).toFixed(1) + '%';
 
         // Video Stats
         if (data.type === 'video') {

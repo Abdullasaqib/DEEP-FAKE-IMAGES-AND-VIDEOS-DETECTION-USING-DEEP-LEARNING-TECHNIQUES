@@ -67,7 +67,8 @@ header p {
     cursor: pointer;
 }
 
-.file-drop-area:hover, .file-drop-area.dragover {
+.file-drop-area:hover,
+.file-drop-area.dragover {
     border-color: var(--primary-color);
     background-color: #eff6ff;
 }
@@ -147,8 +148,13 @@ header p {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .sub-text {
@@ -157,7 +163,8 @@ header p {
 }
 
 /* Results */
-.result-card, .error-card {
+.result-card,
+.error-card {
     background: var(--card-bg);
     padding: 2rem;
     border-radius: 12px;
@@ -166,8 +173,15 @@ header p {
 }
 
 @keyframes slideUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .result-header {
@@ -202,6 +216,11 @@ header p {
     color: #991b1b;
 }
 
+.badge.suspicious {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
 .metric {
     margin-bottom: 1.5rem;
 }
@@ -226,6 +245,20 @@ header p {
     background-color: var(--primary-color);
     width: 0%;
     transition: width 1s ease-out;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar-fill.real-fill {
+    background-color: var(--success-color);
+}
+
+.progress-bar-fill.fake-fill {
+    background-color: var(--danger-color);
 }
 
 .metric .value {

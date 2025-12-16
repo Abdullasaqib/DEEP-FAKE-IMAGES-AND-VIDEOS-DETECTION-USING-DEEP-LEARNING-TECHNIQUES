@@ -83,13 +83,31 @@ def process_video(video_path: str, detector: DeepfakeDetector) -> dict:
     avg_fake = np.mean(fake_probs)
     avg_real = np.mean(real_probs)
     
-    final_label = "Fake" if avg_fake > avg_real else "Real"
-    confidence = avg_fake if final_label == "Fake" else avg_real
+    # Apply Strict Threshold to reduce False Positives
+    FAKE_THRESHOLD = 0.75
+    SUSPICIOUS_THRESHOLD_LOW = 0.40
+    
+    if avg_fake > FAKE_THRESHOLD:
+        final_label = "Deepfake"
+        confidence = avg_fake
+    elif avg_fake > SUSPICIOUS_THRESHOLD_LOW:
+        final_label = "AI Generated"
+        confidence = avg_fake
+    else:
+        final_label = "Realism"
+        confidence = avg_real
+        
+    # Construct all_probs for frontend compatibility
+    all_probs = {
+        "Realism": float(avg_real),
+        "Deepfake": float(avg_fake)
+    }
     
     return {
         "label": final_label,
         "confidence": float(confidence),
         "frames_analyzed": processed_frames,
         "avg_fake_prob": float(avg_fake),
-        "avg_real_prob": float(avg_real)
+        "avg_real_prob": float(avg_real),
+        "all_probs": all_probs
     }
