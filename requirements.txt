@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+torch
+transformers
+pillow
+opencv-python
+numpy
+jinja2
+aiofiles

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Deepfake Detection System</h1>
+            <p>Upload an image or video to detect if it's Real or Fake.</p>
+        </header>
+
+        <main>
+            <div class="upload-card">
+                <form id="uploadForm">
+                    <div class="file-drop-area" id="dropArea">
+                        <span class="fake-btn">Choose files</span>
+                        <span class="file-msg">or drag and drop files here</span>
+                        <input class="file-input" type="file" id="fileInput" name="file" accept="image/*,video/*" required>
+                    </div>
+                    <div id="previewContainer" class="hidden">
+                        <!-- Preview content here -->
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Analyze Content</button>
+                </form>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing media... This may take a few seconds.</p>
+                <p class="sub-text">(Video analysis extracts frames and aggregates scores)</p>
+            </div>
+
+            <div id="resultCard" class="result-card hidden">
+                <div class="result-header">
+                    <h2>Analysis Result</h2>
+                    <span id="resultLabel" class="badge"></span>
+                </div>
+                <div class="result-body">
+                    <div class="metric">
+                        <span class="label">Confidence</span>
+                        <div class="progress-bar-bg">
+                            <div id="confidenceBar" class="progress-bar-fill"></div>
+                        </div>
+                        <span id="confidenceValue" class="value"></span>
+                    </div>
+                    <div id="videoStats" class="video-stats hidden">
+                        <div class="stat-item">
+                            <span class="stat-label">Frames Analyzed</span>
+                            <span id="framesAnalyzed" class="stat-value"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Avg Fake Prob</span>
+                            <span id="avgFake" class="stat-value"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Avg Real Prob</span>
+                            <span id="avgReal" class="stat-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="errorCard" class="error-card hidden">
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>CSE Final Year Project | Deepfake Detection System</p>
+        </footer>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
