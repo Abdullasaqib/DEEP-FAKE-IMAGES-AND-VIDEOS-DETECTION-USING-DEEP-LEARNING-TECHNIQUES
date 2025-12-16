@@ -34,13 +34,17 @@ header {
 }
 
 header h1 {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.5rem;
+    /* Reduced from 3.5rem */
+    font-weight: 800;
     margin-bottom: 0.5rem;
-    color: var(--text-main);
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: -1px;
 }
 
 header p {
+    font-size: 1.1rem;
     color: var(--text-muted);
 }
 

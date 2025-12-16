@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <header>
-            <h1>Deepfake Detection System</h1>
+            <h1 class="main-title">DEEP FAKE IMAGES AND VIDEOS DETECTION USING DEEP LEARNING TECHNIQUES</h1>
             <p>Upload an image or video to detect if it's Real or Fake.</p>
         </header>
 
@@ -22,7 +24,8 @@
                     <div class="file-drop-area" id="dropArea">
                         <span class="fake-btn">Choose files</span>
                         <span class="file-msg">or drag and drop files here</span>
-                        <input class="file-input" type="file" id="fileInput" name="file" accept="image/*,video/*" required>
+                        <input class="file-input" type="file" id="fileInput" name="file" accept="image/*,video/*"
+                            required>
                     </div>
                     <div id="previewContainer" class="hidden">
                         <!-- Preview content here -->
@@ -54,7 +57,7 @@
                                 <div id="realBar" class="progress-bar-fill real-fill"></div>
                             </div>
                         </div>
-                        
+
                         <div class="metric">
                             <div class="flex-between">
                                 <span class="label">AI Generated</span>
@@ -81,16 +84,17 @@
                     </div>
                 </div>
             </div>
-            
+
             <div id="errorCard" class="error-card hidden">
                 <p id="errorMessage"></p>
             </div>
         </main>
-        
+
         <footer>
             <p>CSE Final Year Project | Deepfake Detection System</p>
         </footer>
     </div>
     <script src="/static/app.js"></script>
 </body>
+
 </html>
